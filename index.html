@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Життя під нацистською окупацією (1941–1944)</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+
+    <style>
+        :root {
+            --accent: #d4af37;
+            --accent-red: #b22222;
+            --dark-bg: #0d0d0d;
+            --text-light: #f0e6d2;
+        }
+
+        .reveal {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--text-light);
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Georgia', serif;
+            color: var(--accent);
+            text-transform: none;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .reveal h1 {
+            font-size: 1.5em;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .reveal h2 {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .reveal h3 {
+            font-size: 0.85em;
+            color: #e8c547;
+        }
+
+        .reveal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reveal ul li {
+            padding: 6px 0 6px 25px;
+            position: relative;
+            font-size: 0.6em;
+            line-height: 1.4;
+        }
+
+        .reveal ul li::before {
+            content: "❖";
+            color: var(--accent-red);
+            position: absolute;
+            left: 0;
+            top: 6px;
+            font-size: 0.9em;
+        }
+
+        .reveal ul li strong {
+            color: var(--accent);
+        }
+
+        .title-slide {
+            text-align: center !important;
+            background: linear-gradient(135deg, rgba(13,13,13,0.95), rgba(40,20,20,0.95)),
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bundesarchiv_Bild_183-L19427%2C_Russland%2C_Kiew%2C_zerst%C3%B6rte_Geb%C3%A4ude.jpg/1280px-Bundesarchiv_Bild_183-L19427%2C_Russland%2C_Kiew%2C_zerst%C3%B6rte_Geb%C3%A4ude.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .title-slide h1 {
+            font-size: 1.7em;
+            border: none;
+            margin-top: 10%;
+            text-shadow: 3px 3px 15px rgba(0,0,0,1);
+        }
+
+        .title-slide .subtitle {
+            color: var(--text-light);
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        .title-slide .author {
+            color: var(--accent);
+            font-size: 0.7em;
+            margin-top: 60px;
+            font-style: italic;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .callout {
+            background: rgba(178, 34, 34, 0.2);
+            border-left: 4px solid var(--accent-red);
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 0.6em;
+            line-height: 1.4;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .quote-slide {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9em;
+            padding: 40px 30px;
+            background: rgba(212, 175, 55, 0.05);
+            border-top: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 0.5em;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .story-text {
+            font-size: 0.55em;
+            line-height: 1.6;
+            text-align: justify;
+            padding: 0 20px;
+        }
+
+        .story-text p {
+            margin-bottom: 12px;
+            text-indent: 2em;
+        }
+
+        .fragment-red {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        .section-divider {
+            text-align: center;
+            padding-top: 8%;
+            background: linear-gradient(135deg, #1a0505, #0d0d0d);
+        }
+
+        .section-divider h1 {
+            border: none;
+            font-size: 1.8em;
+            margin-top: 10px;
+        }
+
+        .section-divider .number {
+            font-size: 3em;
+            color: var(--accent-red);
+            opacity: 0.3;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 0.5em;
+        }
+
+        .risk-card {
+            background: rgba(178, 34, 34, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-red);
+            line-height: 1.4;
+        }
+
+        .risk-card strong {
+            color: #ff6b6b;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-big {
+            font-size: 2em;
+            color: var(--accent);
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            text-align: center;
+            font-size: 0.6em;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .conclusion-slide {
+            text-align: center;
+            padding-top: 5%;
+        }
+
+        .conclusion-slide h1 {
+            border: none;
+            font-size: 1.5em;
+        }
+
+        .conclusion-slide p {
+            font-size: 0.7em;
+            font-style: italic;
+            max-width: 80%;
+            margin: 20px auto;
+            line-height: 1.5;
+        }
+
+        .reveal .progress {
+            color: var(--accent);
+        }
+
+        .reveal .controls {
+            color: var(--accent);
+        }
+
+        .reveal .slide-number {
+            background: rgba(178, 34, 34, 0.7);
+            color: white;
+            font-family: Georgia, serif;
+        }
+
+        .small-note {
+            font-size: 0.6em;
+            opacity: 0.7;
+            font-style: italic;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ===== ФОТОГАЛЕРЕЯ ===== */
+        .photo-section-divider {
+            text-align: center;
+            padding-top: 8%;
+            background: linear-gradient(135deg, #0a0a1a, #0d0d0d);
+        }
+
+        .photo-section-divider h1 {
+            border: none;
+            font-size: 1.8em;
+            color: var(--accent);
+        }
+
+        .photo-section-divider .number {
+            font-size: 3em;
+            color: #4a6fa5;
+            opacity: 0.4;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .photo-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 10px 30px;
+        }
+
+        .photo-slide img {
+            max-height: 68vh;
+            max-width: 90%;
+            object-fit: contain;
+            border: 3px solid rgba(212,175,55,0.4);
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .photo-caption {
+            margin-top: 14px;
+            font-size: 0.55em;
+            text-align: center;
+            color: var(--text-light);
+            font-style: italic;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .photo-caption strong {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .photo-grid-slide {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .photo-grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-grid-item img {
+            max-height: 38vh;
+            max-width: 100%;
+            object-fit: contain;
+            border: 2px solid rgba(212,175,55,0.3);
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.7);
+        }
+
+        .photo-grid-item .photo-caption {
+            font-size: 0.45em;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Слайд 1: Титульний -->
+            <section class="title-slide">
+                <h1>Життя під нацистською окупацією</h1>
+                <p class="subtitle">Україна 1941–1944 рр.</p>
+                <p class="author">Урок історії України</p>
+            </section>
+
+            <!-- Слайд 2: План -->
+            <section>
+                <h1>План презентації</h1>
+                <ul>
+                    <li><strong>1.</strong> Умови життя під окупацією</li>
+                    <li><strong>2.</strong> Обмеження окупантів</li>
+                    <li><strong>3.</strong> Зміни у повсякденному житті</li>
+                    <li><strong>4.</strong> Обрана роль: підпільник</li>
+                    <li><strong>5.</strong> Щоденник підпільника (розповідь)</li>
+                    <li><strong>6.</strong> Значення опору</li>
+                    <li><strong>7.</strong> Ризики боротьби</li>
+                    <li><strong>8.</strong> Висновки</li>
+                </ul>
+            </section>
+
+            <!-- Розділ 1 -->
+            <section class="section-divider">
+                <div class="number">I</div>
+                <h1>Умови життя<br>під окупацією</h1>
+            </section>
+
+            <!-- Слайд: Контекст -->
+            <section>
+                <h1>Історичний контекст</h1>
+                <ul>
+                    <li><strong>Червень 1941:</strong> початок німецько-радянської війни</li>
+                    <li><strong>Вересень 1941:</strong> окупація Києва</li>
+                    <li><strong>Липень 1942:</strong> вся територія України під окупацією</li>
+                    <li><strong>Жовтень 1944:</strong> повне визволення України</li>
+                </ul>
+                <div class="callout">
+                    Україну поділили на зони: <strong>Рейхскомісаріат «Україна»</strong>, <strong>Дистрикт Галичина</strong>, <strong>Трансністрія</strong> (під Румунією) та військова зона.
+                </div>
+            </section>
+
+            <!-- Обмеження частина 1 -->
+            <section>
+                <h1>Обмеження окупантів (1/2)</h1>
+                <ul>
+                    <li><strong>Комендантська година:</strong> заборона виходити з 18:00 до 5:00. За порушення — розстріл на місці</li>
+                    <li><strong>Пропускна система:</strong> для пересування — спеціальні «аусвайси»</li>
+                    <li><strong>Продовольча дискримінація:</strong> українцям — 200 г хліба на добу, німцям — повний пайок</li>
+                    <li><strong>Заборона освіти:</strong> закрито ВНЗ, залишено лише 4 класи школи</li>
+                </ul>
+            </section>
+
+            <!-- Обмеження частина 2 -->
+            <section>
+                <h1>Обмеження окупантів (2/2)</h1>
+                <ul>
+                    <li><strong>Расові закони:</strong> тотальне знищення євреїв і ромів (Голокост, Бабин Яр — 33 771 особа за 2 дні)</li>
+                    <li><strong>Економічне пограбування:</strong> конфіскація худоби, зерна, майна; продподатки</li>
+                    <li><strong>Остарбайтери:</strong> примусово вивезено понад <span class="fragment-red">2,4 млн</span> українців</li>
+                    <li><strong>Інформаційна блокада:</strong> заборона радіо, преси, зібрань — за слухання Москви смертна кара</li>
+                </ul>
+            </section>
+
+            <!-- Повсякденне життя -->
+            <section>
+                <h1>Як змінилося повсякденне життя</h1>
+                <div class="two-column">
+                    <div>
+                        <h3>Страх і репресії</h3>
+                        <ul>
+                            <li>Постійні облави та розстріли</li>
+                            <li>Публічні повішення для залякування</li>
+                            <li>Колективна відповідальність</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Виживання</h3>
+                        <ul>
+                            <li>Втеча з міст у села по їжу</li>
+                            <li>Чорний ринок, натуробмін</li>
+                            <li>Розірвані родини</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="callout">
+                    Гроші (рейхсмарки та карбованці) майже втратили вартість — цінувалися сіль, цукор, тютюн, одяг.
+                </div>
+            </section>
+
+            <!-- Статистика -->
+            <section>
+                <h1>Ціна окупації для України</h1>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div>
+                        <div class="stat-big">~7 млн</div>
+                        <div class="stat-label">загиблих громадян</div>
+                    </div>
+                    <div>
+                        <div class="stat-big">2,4 млн</div>
+                        <div class="stat-label">остарбайтерів</div>
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div>
+                        <div class="stat-big">250</div>
+                        <div class="stat-label">концтаборів і гетто</div>
+                    </div>
+                    <div>
+                        <div class="stat-big">28 000</div>
+                        <div class="stat-label">знищених сіл і міст</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Розділ 2 -->
+            <section class="section-divider">
+                <div class="number">II</div>
+                <h1>Обрана роль:<br>підпільник</h1>
+            </section>
+
+            <!-- Представлення героя -->
+            <section>
+                <h1>Андрій, 19 років</h1>
+                <div class="role-badge">ПІДПІЛЬНИК · КИЇВ · 1942</div>
+                <ul style="margin-top: 30px;">
+                    <li><strong>До війни:</strong> студент історичного факультету Київського університету</li>
+                    <li><strong>Прикриття:</strong> вантажник на залізничній станції</li>
+                    <li><strong>Псевдо зв'язкової:</strong> «Ластівка»</li>
+                    <li><strong>Завдання:</strong> розвідка, агітація, диверсії</li>
+                </ul>
+                <div class="callout">
+                    «Мовчати і коритися — означає зрадити тих, хто гине на фронті і в концтаборах».
+                </div>
+            </section>
+
+            <!-- Розповідь частина 1 -->
+            <section>
+                <h1>Щоденник підпільника (1/2)</h1>
+                <div class="story-text">
+                    <p>Мене звати <strong>Андрій</strong>, мені 19 років. До війни я навчався на історичному факультеті. Коли німці увійшли до Києва у вересні 1941 року, я залишився разом із однокурсниками, щоб вести підпільну боротьбу.</p>
+                    <p>Вдень я працюю <strong>вантажником на залізничній станції</strong> — це дає мені перепустку і можливість спостерігати за рухом німецьких ешелонів. Вночі я передаю зібрану інформацію — номери потягів, кількість техніки, напрямки перевезень — зв'язковій «Ластівці».</p>
+                </div>
+            </section>
+
+            <!-- Розповідь частина 2 -->
+            <section>
+                <h1>Щоденник підпільника (2/2)</h1>
+                <div class="story-text">
+                    <p>Ми з товаришами <strong>друкуємо на саморобному верстаті листівки</strong> з новинами з фронту, які слухаємо потай на захованому радіоприймачі. Розклеюємо їх уночі на стовпах, щоб люди знали правду і не вірили пропаганді.</p>
+                    <p>Двічі я брав участь у <strong>підпалі складу з пальним</strong> і диверсії на трамвайній лінії, якою їздили німецькі офіцери.</p>
+                    <p>Щодня я прощаюся з матір'ю так, ніби востаннє — бо знаю: якщо схоплять у гестапо, <span class="fragment-red">катуватимуть, а потім повісять на Хрещатику</span>. Але я роблю свій вибір свідомо.</p>
+                </div>
+            </section>
+
+            <!-- Розділ 3 -->
+            <section class="section-divider">
+                <div class="number">III</div>
+                <h1>Значення опору<br>та його ризики</h1>
+            </section>
+
+            <!-- Чому опір важливий -->
+            <section>
+                <h1>Чому опір був важливим</h1>
+                <ul>
+                    <li><strong>Військове значення:</strong> партизани сковували до 10% сил вермахту в тилу, зривали постачання («рейкова війна»)</li>
+                    <li><strong>Моральне значення:</strong> доводив, що народ не скорився; підтримував віру в перемогу</li>
+                    <li><strong>Інформаційне:</strong> руйнував монополію нацистської пропаганди</li>
+                    <li><strong>Гуманітарне:</strong> рятували євреїв, полонених, зривали вивезення молоді</li>
+                    <li><strong>Історичне:</strong> зберіг гідність народу перед обличчям геноциду</li>
+                </ul>
+            </section>
+
+            <!-- Ризики -->
+            <section>
+                <h1>Ризики участі в опорі</h1>
+                <div class="risk-grid">
+                    <div class="risk-card">
+                        <strong>☠ Смертна кара</strong>
+                        Розстріл або публічне повішення за найменшу підозру
+                    </div>
+                    <div class="risk-card">
+                        <strong>⛓ Катування в гестапо</strong>
+                        Вибивання імен товаришів під тортурами
+                    </div>
+                    <div class="risk-card">
+                        <strong>⚠ Колективна відповідальність</strong>
+                        50–100 заручників за одного вбитого німця
+                    </div>
+                    <div class="risk-card">
+                        <strong>🔥 Спалення сіл</strong>
+                        Корюківка — 6 700 загиблих за підтримку партизанів
+                    </div>
+                    <div class="risk-card">
+                        <strong>👪 Загроза родині</strong>
+                        Арешт і вбивство батьків, дружин, дітей
+                    </div>
+                    <div class="risk-card">
+                        <strong>🗡 Зрада</strong>
+                        Агенти та провокатори гестапо серед своїх
+                    </div>
+                </div>
+            </section>
+
+            <!-- Цитата -->
+            <section class="quote-slide">
+                <p>«Не можна перемогти народ, який не хоче бути рабом».</p>
+                <p style="margin-top: 40px; font-size: 0.7em; font-style: normal;">— З листівки київського підпілля, 1942 рік</p>
+            </section>
+
+            <!-- Висновок -->
+            <section class="conclusion-slide">
+                <h1>Висновок</h1>
+                <p>Опір окупантам був одночасно <strong style="color: var(--accent-red);">найнебезпечнішим</strong> і <strong style="color: var(--accent);">найгіднішим</strong> вибором людини в умовах, коли здавалося, що зло перемогло.</p>
+                <p>Саме завдяки мільйонам таких особистих рішень Україна вистояла і внесла вирішальний вклад у перемогу над нацизмом.</p>
+                <p style="margin-top: 60px; font-size: 0.9em;">⚜ <strong>Вічна пам'ять героям</strong> ⚜</p>
+            </section>
+
+            <!-- ===== РОЗДІЛ IV: ФОТОГАЛЕРЕЯ ===== -->
+            <section class="photo-section-divider">
+                <div class="number">IV</div>
+                <h1>Фотогалерея<br>Плакати епохи</h1>
+                <p style="font-size:0.55em; margin-top:15px; opacity:0.7; font-style:italic;">Радянські, нацистські та антифашистські плакати 1941–1945 рр.</p>
+            </section>
+
+            <!-- Слайд 1: Бойець, Україна чекає + На тобі -->
+            <section>
+                <h1>Радянські плакати — заклик до опору</h1>
+                <div class="photo-grid-slide" style="grid-template-columns: 1fr 1fr;">
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-27-43.jpg" alt="Боець, Україна чекає тебе">
+                        <div class="photo-caption"><strong>«Боець, Україна чекає тебе!»</strong><br>Радянський плакат. Київ під окупацією зображено як жінку у кайданах</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-30.jpg" alt="На тобі!">
+                        <div class="photo-caption"><strong>«На тобі!.. Українського хліба... Сталі... та землі!»</strong><br>Антифашистський плакат. Викриває грабіжницьку суть окупації</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Слайд 2: Руйнування ДніпроГЕС -->
+            <section>
+                <div class="photo-slide">
+                    <img src="images/photo_2026-04-19_16-27-52.jpg" alt="Руйнування ДніпроГЕС">
+                    <div class="photo-caption"><strong>Руйнування греблі Дніпровської ГЕС. Запоріжжя, 18 серпня 1941 р.</strong><br>Тактика «випаленої землі» — радянські війська знищили греблю під час відступу, щоб ресурси не дістались ворогу</div>
+                </div>
+            </section>
+
+            <!-- Слайд 3: Карикатура Кукриніксів -->
+            <section>
+                <div class="photo-slide">
+                    <img src="images/photo_2026-04-19_16-27-55.jpg" alt="Карикатура Кукриніксів">
+                    <div class="photo-caption"><strong>Карикатура Кукриніксів, 1942 р.</strong><br>Висміює нацистських «господарів» на окупованих землях. Напис «Поміщики» — іронія: загарбники поводяться як нові кріпосники</div>
+                </div>
+            </section>
+
+            <!-- Слайд 4: Нацистська пропаганда — остарбайтери (3 плакати) -->
+            <section>
+                <h1>Нацистська пропаганда: вербування остарбайтерів</h1>
+                <div class="photo-grid-slide">
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-06.jpg" alt="Я живу в німецькій родині">
+                        <div class="photo-caption"><strong>«Я живу в німецькій родині і почуваю себе добре»</strong><br>Фальшива листівка з «щасливим» остарбайтером</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-09.jpg" alt="З листа Миколи Бондаренка">
+                        <div class="photo-caption"><strong>«З листа Миколи Бондаренка, що працює в Німеччині»</strong><br>Пропагандистський плакат для вербування робочої сили</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-19.jpg" alt="Виїжджайте на ремісничу працю">
+                        <div class="photo-caption"><strong>«Виїжджайте на ремісничу працю до німецьких фабрик»</strong><br>Обіцяли кваліфікацію — насправді рабська праця</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Слайд 5: Ще нацистська пропаганда (3 плакати) -->
+            <section>
+                <h1>Нацистська пропаганда: маніпуляція та залякування</h1>
+                <div class="photo-grid-slide">
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-02.jpg" alt="Спокійно дивимось у майбутнє">
+                        <div class="photo-caption"><strong>«Спокійно дивимось у майбутнє»</strong><br>Нацистський плакат на українській мові. Обіцяє «новий порядок»</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-13.jpg" alt="Твоя праця в Німеччині">
+                        <div class="photo-caption"><strong>«Твоя праця в Німеччині допоможе знищити більшовизм»</strong><br>Ідеологічне виправдання примусової праці</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-22.jpg" alt="Жінки й чоловіки йдіть на працю">
+                        <div class="photo-caption"><strong>«Жінки й чоловіки, йдіть на працю до Німеччини»</strong><br>Вербувальний плакат. Понад 2,4 млн українців вивезено примусово</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Слайд 6: Антисемітська пропаганда + нацистський плакат про працю -->
+            <section>
+                <h1>Нацистська пропаганда: ненависть і маніпуляція</h1>
+                <div class="photo-grid-slide" style="grid-template-columns: 1fr 1fr;">
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-27-58.jpg" alt="Антисемітський плакат">
+                        <div class="photo-caption"><strong>Антисемітський нацистський плакат</strong><br>Мета — розпалити ненависть і виправдати Голокост. Знаряддя геноциду — пропаганда</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-16.jpg" alt="Праця в німецьких фабриках">
+                        <div class="photo-caption"><strong>«Праця в німецьких фабриках — це ніяка жертва, а воєнний обов'язок»</strong><br>Примусову депортацію подавали як «патріотичний борг»</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Слайд 7: Нацистська пропаганда проти Сталіна + партизани -->
+            <section>
+                <h1>Пропаганда з обох боків фронту</h1>
+                <div class="photo-grid-slide" style="grid-template-columns: 1fr 1fr;">
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-26.jpg" alt="Поджигателю Сталіну">
+                        <div class="photo-caption"><strong>«Поджигателю и убийце Сталину теперь пришёл конец»</strong><br>Нацистський плакат — намагання представити себе «визволителями»</div>
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/photo_2026-04-19_16-28-33.jpg" alt="Слава радянським партизанам">
+                        <div class="photo-caption"><strong>«Слава радянським партизанам — народним месникам!»</strong><br>Радянський плакат. Партизанський рух охопив всю окуповану Україну</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Слайд 8: Повернення остарбайтерів -->
+            <section>
+                <div class="photo-slide">
+                    <img src="images/photo_2026-04-19_16-28-37.jpg" alt="Привіт нашим братам">
+                    <div class="photo-caption"><strong>«Привіт нашим братам і сестрам, які повертаються з німецької неволі на Батьківщину!»</strong><br>Радянський плакат 1945 р. Понад 2,4 млн остарбайтерів поверталися додому після визволення</div>
+                </div>
+            </section>
+
+            <!-- Фінальний -->
+            <section class="title-slide">
+                <h1 style="margin-top: 25%;">Дякую за увагу!</h1>
+                <p class="subtitle">Питання?</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            controls: true,
+            progress: true,
+            center: true,
+            width: 1280,
+            height: 800,
+            margin: 0.08,
+            minScale: 0.2,
+            maxScale: 1.5,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            plugins: [RevealHighlight, RevealNotes]
+        });
+    </script>
+</body>
+</html>
